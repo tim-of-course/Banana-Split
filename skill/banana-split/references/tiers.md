@@ -16,11 +16,11 @@ Tiers mix Claude and Codex models. Start each thread on the provider its model b
 
 | Preset | `cost-optimized` | `default` | `performance-optimized` | `max-performance` |
 | --- | --- | --- | --- | --- |
-| `complex-judgment` | claude-opus-5-5 · medium | claude-opus-5-5 · high | claude-opus-5-5 · xhigh | claude-fable-5-2 · high |
-| `default-judgment` | claude-opus-5-5 · medium | claude-opus-5-5 · medium | claude-opus-5-5 · high | claude-opus-5-5 · xhigh |
-| `general-workhorse` | gpt-6.1-terra · high | gpt-6.2-sol · medium | claude-opus-5-5 · medium | claude-opus-5-5 · high |
-| `defined-workhorse` | gpt-6.1-terra · medium | gpt-6.2-sol · low | gpt-6.2-astra · medium | gpt-6.2-astra · medium |
-| `code-review` | gpt-6.2-sol · medium | gpt-6.2-sol · high | gpt-6.2-astra · high | gpt-6.2-astra · xhigh |
+| `complex-judgment` | claude-opus-5-5 · high | gpt-6.3-astra · medium | gpt-6.3-astra · high | gpt-6.3-astra · xhigh |
+| `default-judgment` | claude-opus-5-5 · medium | claude-opus-5-5 · high | gpt-6.3-astra · medium | gpt-6.3-astra · high |
+| `general-workhorse` | gpt-6.3-astra · low | claude-opus-5-5 · medium | claude-opus-5-5 · high | gpt-6.3-astra · medium |
+| `defined-workhorse` | gpt-6.1-terra · medium | gpt-6.3-astra · low | claude-opus-5-5 · medium | claude-opus-5-5 · high |
+| `code-review` | gpt-6.1-terra · medium | gpt-6.3-astra · low | gpt-6.3-astra · medium | gpt-6.3-astra · high |
 
 ## Rules
 
