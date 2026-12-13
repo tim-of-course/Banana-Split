@@ -38,6 +38,8 @@ Every brief must stand on its own and include:
 - **Context**: whether the agent was forked or started fresh, plus anything a fresh agent needs.
 - **Constraints**: the user's restrictions, carried down from the parent's own brief.
 
+For substantive product work, carry the original goal through each relevant handoff. Link or quote the user's decisions, spec passages and reference implementations that apply. Keep proposals distinct from user decisions. Give a concrete example of what the user does, what the system handles automatically and what the user should observe. Flag plausible substitutes that would miss the goal.
+
 ## Messages
 
 Open thread-ID messages with a header so the recipient can reply without looking anything up:
@@ -95,19 +97,15 @@ In T3 Code, write `host` as a label (not the host's thread ID) in the header and
   - *Freeze*: tell coordinators/children to stop spawning new children.
   - *Cancel*: stop the subtree (`task_cancel` in T3, or tell agents in the subtree to stop), and log `cancelled`. Cancellation does not undo changes already made.
   - *Switch tier*: log a `note` and tell coordinators. Only new agents and later turns use the new tier.
-- **Finishing.** Being "done" in the directory is not the same as the user's task succeeding. Verify the result against the user's request, and address any remaining authorized work, before reporting. Make the final response self-contained: state the outcome, evidence, and each outstanding decision with its full context instead of referring back to earlier updates.
+- **Product fidelity review.** For substantive product changes, assign a fresh reviewer, directly or through the coordinator, to check the integrated result separately from code quality. The reviewer derives expected behavior from original sources before seeing completion claims, then traces the user's scenario across assignments. Look for hidden manual steps, mocks that perform required work, disabled defaults, missing dependencies and tests that change the workflow. Where useful, try a realistic case that could disprove a key claim.
+- **Finishing.** Verify the integrated result against the user's original goal and scenario. Complete remaining authorized work. Keep the answer brief and self-contained. Lead with consequential gaps. Say what the evidence shows and what remains unverified. Distinguish implementation, local or simulated tests, real integration, user acceptance and production behavior. Explain outstanding decisions and distinguish recommendations from confirmed user choices.
 
-## Final recap
+## Workflow recap
 
-Alongside the answer to the user's task, include:
-
-- the root's outcome and summary, the workflow ID, the directory path, and the root thread ID (for host-coordinated small work, report the direct children's outcomes and thread IDs instead);
-- the tiers used and any switches;
-- the number of distinct agents across all depths (with the root counted separately when a root coordinator is used);
-- models and reasoning efforts grouped by agent count (with the root separate when used);
-- notable events: revisions, failures, escalations, cancellations;
-- the host's own model and effort, if known.
+Append a short recap to `directory.md`. Record the root's outcome and thread ID (or each direct child's if the host coordinated), tiers and switches, and notable revisions, failures, escalations or cancellations. Count distinct agents across all depths by model and effort, listing the root separately. Include the host's model and effort if known. Summarize this for the user only on request.
 
 ## Tiers
 
-Each tier maps five presets to a model and reasoning effort. The parent picks a preset to suit the assignment, and the tier decides the model. With no selection, use `default`. Map "cheap" or "cost optimized" to `cost-optimized`, "high performance" to `performance-optimized`, and "max" or "maximum performance" to `max-performance`. Tiers mix Claude and Codex models. The table and preset guidance are in [references/tiers.md](references/tiers.md). The root coordinator uses `default-judgment` unless the user says otherwise.
+The user selects the workflow tier. If unspecified, use the `default` tier. Map "cheap" or "cost optimized" to `cost-optimized`, "high performance" to `performance-optimized`, and "max" or "maximum performance" to `max-performance`.
+
+The parent chooses a preset for each assignment within that tier. Use the `default` preset for the root coordinator unless the user says otherwise. See [references/tiers.md](references/tiers.md) for model assignments, reasoning effort and when to use Astra Persistent.

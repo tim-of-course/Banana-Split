@@ -6,8 +6,8 @@ For product and UI/UX decisions, ask the user when the brief does not establish 
 
 | Preset | `cost-optimized` | `default` | `performance-optimized` | `max-performance` |
 | --- | --- | --- | --- | --- |
-| `complex-judgment` | gpt-6.3-astra · medium | gpt-6.3-astra · medium | gpt-6.3-astra · high | gpt-6.3-astra · xhigh |
-| `default-judgment` | gpt-6.3-astra · low | gpt-6.3-astra · medium | gpt-6.3-astra · medium | gpt-6.3-astra · high |
-| `general-workhorse` | gpt-6.3-astra · low | gpt-6.3-astra · low | gpt-6.3-astra · medium | gpt-6.3-astra · medium |
-| `defined-workhorse` | gpt-6.1-terra · medium | gpt-6.1-terra · medium | gpt-6.3-astra · low | gpt-6.3-astra · low |
+| `complex` | gpt-6.3-astra · medium | gpt-6.3-astra · medium | gpt-6.3-astra · high | gpt-6.3-astra · xhigh |
+| `default` | gpt-6.3-astra · low | gpt-6.3-astra · medium | gpt-6.3-astra · medium | gpt-6.3-astra · high |
+| `lightweight` | gpt-6.3-astra · low | gpt-6.3-astra · low | gpt-6.3-astra · medium | gpt-6.3-astra · medium |
+| `exploration` | gpt-6.1-terra · medium | gpt-6.1-terra · medium | gpt-6.3-astra · low | gpt-6.3-astra · low |
 | `code-review` | gpt-6.1-terra · medium | gpt-6.3-astra · low | gpt-6.3-astra · medium | gpt-6.3-astra · high |

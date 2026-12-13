@@ -4,8 +4,8 @@ Use these tiers when the user requests Claude-only agents. Preset meanings and t
 
 | Preset | `cost-optimized` | `default` | `performance-optimized` | `max-performance` |
 | --- | --- | --- | --- | --- |
-| `complex-judgment` | claude-opus-5-5 · medium | claude-fable-5-2 · low | claude-fable-5-2 · medium | claude-fable-5-2 · high |
-| `default-judgment` | claude-opus-5-5 · medium | claude-opus-5-5 · medium | claude-opus-5-5 · high | claude-opus-5-5 · high |
-| `general-workhorse` | claude-sonnet-5-5 · high | claude-opus-5-5 · medium | claude-opus-5-5 · high | claude-opus-5-5 · xhigh |
-| `defined-workhorse` | claude-sonnet-5-5 · medium | claude-sonnet-5-5 · high | claude-opus-5-5 · medium | claude-opus-5-5 · high |
+| `complex` | claude-opus-5-5 · medium | claude-opus-5-5 · high | claude-opus-5-5 · xhigh | claude-opus-5-5 · max |
+| `default` | claude-opus-5-5 · medium | claude-opus-5-5 · medium | claude-opus-5-5 · high | claude-opus-5-5 · high |
+| `lightweight` | claude-sonnet-5-5 · high | claude-opus-5-5 · medium | claude-opus-5-5 · high | claude-opus-5-5 · xhigh |
+| `exploration` | claude-sonnet-5-5 · medium | claude-sonnet-5-5 · high | claude-opus-5-5 · medium | claude-opus-5-5 · high |
 | `code-review` | claude-sonnet-5-5 · high | claude-opus-5-5 · medium | claude-opus-5-5 · high | claude-opus-5-5 · xhigh |
