@@ -8,39 +8,25 @@ Banana Split works best in **T3 Code** for better thread management and cross-ag
 
 ## Install
 
-Clone the repository, then copy the skill folder to the user skills directory for the tools you use. Run these commands from the cloned repository:
+Clone the repository and run the installer to symlink (or junction on Windows) `skill/banana-split` into Codex (`~/.agents/skills`), Claude Code (`~/.claude/skills`), and Antigravity (`~/.gemini/config/skills`). Because each tool points directly at your clone, running `git pull` updates every provider at once.
+
+**macOS / Linux:**
 
 ```sh
-git clone https://github.com/tim-of-course/Banana-Split.git
-cd Banana-Split
-
-# Codex
-mkdir -p ~/.agents/skills
-cp -R skill/banana-split ~/.agents/skills/
-
-# Claude Code
-mkdir -p ~/.claude/skills
-cp -R skill/banana-split ~/.claude/skills/
+git clone https://github.com/tim-of-course/Banana-Split.git ~/Banana-Split
+bash ~/Banana-Split/install.sh
 ```
 
-Run only the copy command for each tool you use. On Windows, from PowerShell:
+**Windows (PowerShell):**
 
 ```powershell
-git clone https://github.com/tim-of-course/Banana-Split.git
-Set-Location Banana-Split
-
-# Codex
-New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-Copy-Item -Recurse skill\banana-split "$HOME\.agents\skills\banana-split"
-
-# Claude Code
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse skill\banana-split "$HOME\.claude\skills\banana-split"
+git clone https://github.com/tim-of-course/Banana-Split.git "$env:USERPROFILE\Banana-Split"
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Banana-Split\install.ps1"
 ```
 
-These commands assume the destination does not already exist. To update an existing installation, pull the latest changes, remove the old installed `banana-split` folder, and copy the folder again. Start a new session if the skill does not appear.
+If you previously installed Banana Split by copying folders manually, pass `--force` (`-Force` on PowerShell) to replace the old copies with links. Start a new session if the skill does not appear immediately.
 
-You can also download the repository as a ZIP using GitHub's **Code → Download ZIP**, extract it, and copy `skill/banana-split` to the destinations above.
+If you prefer manual copies or a ZIP download, use GitHub's **Code → Download ZIP**, extract it, and copy `skill/banana-split` into whichever user skill directories you use (`~/.agents/skills`, `~/.claude/skills`, `~/.gemini/config/skills`).
 
 ## Use
 
