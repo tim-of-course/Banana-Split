@@ -1,8 +1,8 @@
 # Banana Split
 
-Banana Split is a standalone skill for **optimized deep multi-agent dynamic workflows**, within or across agent systems. Agents coordinate through independent threads: they can delegate recursively, message each other, and review their children's work. A shared directory file records the workflow in your workspace.
+Banana Split is a standalone skill for **larger workflows that benefit from four or more agents, including the host**. Agents work in independent threads, exchange messages, delegate tasks and review each other's work. A shared directory file records the workflow in your workspace.
 
-Banana Split was previously a Codex plugin. The current skill can work with any agent system in an environment that can start and message independent threads, including across systems such as Claude Code and Codex. It needs no Banana Split plugin, runtime, or MCP server. Available thread tools and models depend on your environment.
+Banana Split was previously a Codex plugin. The current skill works in environments that can start and message independent threads, including across Claude Code, Codex and Antigravity. It needs no Banana Split plugin, runtime, or MCP server. Available thread tools and models depend on your environment.
 
 Banana Split works best in **T3 Code** for better thread management and cross-agent orchestration. You can also use it elsewhere when your environment supports the required threads and messaging.
 
@@ -30,11 +30,13 @@ If you prefer manual copies or a ZIP download, use GitHub's **Code → Download 
 
 ## Use
 
-Ask for Banana Split explicitly, or ask for subagents or parallel workers. The skill directs the agent to use independent threads for delegation. To use another subagent system instead, say so in your request.
+Count the agents that would be useful across the whole task, including the host, coordinators, workers and reviewers. With **three or fewer**, work directly or use standard subagents. With **four or more**, use Banana Split. You can also specify which subagent system you want.
 
-For example:
+For example, a host and two helpers can use standard subagents. A larger project might need a coordinator, implementation workers and independent reviewers.
 
-> Use Banana Split to review this project's onboarding documentation. Keep it read-only and return the most useful improvements.
+> Use Banana Split to redesign onboarding, implement the UI and backend changes, and independently review both the code and the first-time user experience.
+
+The default mixed tier uses Opus 5.6 for coordination, Astra 6.3 for implementation and UI design, Sonnet 5.6 at low effort for routine exploration, and Gemini 4 Neon for product work and tracing behavior across modules. The conversation you start remains the host.
 
 The skill records workflow progress under `.banana-split/` in the workspace. Its [instructions](skill/banana-split/SKILL.md) explain the workflow, and [model tiers](skill/banana-split/references/tiers.md) list the mixed-provider presets. Optional [Codex-only](tier-options/codex-only.md) and [Claude-only](tier-options/claude-only.md) tier files are available to download and provide as custom tier definitions. If the environment cannot start the required threads or models, the agent will tell you.
 
